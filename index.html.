@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Ohm's Law Calculator</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background: #eaf2f8;
+            padding: 30px;
+        }
+        .box {
+            background: white;
+            padding: 25px;
+            max-width: 400px;
+            margin: auto;
+            border-radius: 12px;
+        }
+        input, button {
+            padding: 12px;
+            margin: 10px;
+            width: 80%;
+        }
+        button {
+            background: #1769aa;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        #result {
+            font-weight: bold;
+            color: green;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h1>Ohm's Law Calculator</h1>
+    <p>Enter Voltage and Resistance</p>
+
+    <input id="voltage" type="number"
+           placeholder="Voltage (V)">
+
+    <input id="resistance" type="number"
+           placeholder="Resistance (Ω)">
+
+    <button onclick="calculate()">Calculate Current</button>
+
+    <p id="result">Result will appear here</p>
+
+    <p>Formula: I = V / R</p>
+</div>
+
+<script>
+function calculate() {
+    let v = Number(document.getElementById("voltage").value);
+    let r = Number(document.getElementById("resistance").value);
+
+    if (document.getElementById("voltage").value === "" ||
+        document.getElementById("resistance").value === "" ||
+        v < 0 || r <= 0) {
+        document.getElementById("result").innerHTML =
+            "Enter valid values.";
+        return;
+    }
+
+    let current = v / r;
+
+    document.getElementById("result").innerHTML =
+        "Current = " + current.toFixed(2) + " A";
+}
+</script>
+
+</body>
+</html>
